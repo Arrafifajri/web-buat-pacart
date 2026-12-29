@@ -6,7 +6,7 @@
 3. `npm run dev`, lalu buka http://localhost:3000
 
 ## Personalisasi
-- Tulisan: `lib/isi.js`
+- Tulisan: `lib/isi.ts`
 - Lagu: taruh file MP3 milikmu di `public/lagu.mp3`. Tanpa file itu, yang terdengar melodi kotak musik.
 
 ## Database (sudah disiapkan)
@@ -15,3 +15,6 @@ Baca balasan di SQL Editor Neon: `SELECT * FROM balasan ORDER BY dibuat DESC;`
 
 ## Online
 Unggah ke GitHub, impor di https://vercel.com, tambahkan `DATABASE_URL` di Environment Variables, lalu Deploy.
+
+## Foto
+Upload ke `public/foto/`. Nama file jadi keterangan foto, angka di depan mengatur urutan.

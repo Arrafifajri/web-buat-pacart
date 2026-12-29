@@ -1,36 +1,46 @@
-:root { --navy:#0e1b4d; --marun:#6d0f2b; --pink:#ff7eb0; --muda:#ffd9e6; }
+:root { --biru:#1f3a8a; --langit:#cfe4ff; --pink:#ff5fa2; --muda:#ffe3ef; }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--navy); color: var(--muda); font: 1.05rem/1.7 Figtree, sans-serif; }
-h1, h2 { font-family: Italiana, serif; font-weight: 400; line-height: 1.1; }
-h1 { font-size: clamp(3rem, 12vw, 7rem); }
-h2 { font-size: 2.4rem; margin-bottom: 1rem; }
-.hero { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 2rem; text-align: center; padding: 1.5rem; background: linear-gradient(160deg, var(--marun) 55%, var(--navy) 55%); }
-.sasaran { position: relative; font-size: 9rem; line-height: 1; color: var(--pink); }
-.hati { display: block; }
-.panah { position: absolute; top: 0; left: -60vw; font-size: 7rem; color: #fff; opacity: 0; }
-.kena .panah { animation: lesat .6s ease-in forwards; }
-.kena .hati { animation: detak 1.1s .6s 3; }
-@keyframes lesat { to { left: -1.5rem; opacity: 1; } }
-@keyframes detak { 30% { transform: scale(1.18); } }
-button { font: 600 1rem Figtree, sans-serif; background: var(--pink); color: var(--navy); border: 0; padding: .9rem 2rem; border-radius: 99px; cursor: pointer; }
-button:focus-visible, textarea:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.musik { position: fixed; right: 1rem; bottom: 1rem; box-shadow: 0 0 0 2px var(--navy); }
-article, .alasan, form { max-width: 36rem; margin: 0 auto; padding: 4rem 1.5rem; }
-article p { margin-bottom: 1.2rem; }
-.ttd { font: 2rem Italiana, serif; color: var(--pink); text-align: right; }
-.alasan p { border-left: 4px solid var(--pink); background: var(--marun); padding: 1rem 1.2rem; margin-bottom: 1rem; }
-form { display: grid; gap: 1rem; padding-bottom: 7rem; }
-textarea { font: inherit; padding: 1rem; border-radius: 8px; border: 2px solid var(--pink); background: var(--muda); color: var(--navy); }
-@media (prefers-reduced-motion: reduce) { .kena .panah, .kena .hati { animation-duration: .01s; animation-delay: 0s; } }
-.cerita, .galeri { max-width: 56rem; margin: 0 auto; padding: 4rem 1.5rem; }
-.cerita ol { list-style: none; padding: 0; border-left: 2px solid var(--pink); }
-.cerita li { padding: 0 0 2rem 1.5rem; }
-.cerita h3 { color: var(--pink); }
+body { min-height: 100vh; background: linear-gradient(160deg, var(--muda), var(--langit)) fixed; color: var(--biru); font: 1.05rem/1.7 Figtree, sans-serif; }
+h1, h2 { font-family: Italiana, serif; font-weight: 400; line-height: 1.15; margin-bottom: 1rem; }
+h1 { font-size: clamp(2.6rem, 10vw, 5rem); }
+h2 { font-size: 1.9rem; margin-top: 1rem; }
+nav { position: sticky; top: 0; z-index: 2; display: flex; gap: .3rem; overflow-x: auto; padding: .7rem; background: var(--biru); }
+nav a { white-space: nowrap; color: #fff; text-decoration: none; padding: .35rem .9rem; border-radius: 99px; }
+nav a:first-child { margin-left: auto; }
+nav a:last-child { margin-right: auto; }
+nav a[aria-current] { background: var(--pink); }
+section, header { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem; }
+p { margin-bottom: 1rem; }
+.hero { text-align: center; }
+button { font: 600 1rem Figtree, sans-serif; background: var(--pink); color: #fff; border: 0; padding: .8rem 1.8rem; border-radius: 99px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
+.musik { position: fixed; right: 1rem; bottom: 1rem; z-index: 2; }
+.sasaran { background: none; color: var(--pink); display: grid; justify-items: center; margin: 1rem auto; }
+.sasaran span { position: relative; font-size: 8rem; line-height: 1.1; }
+.sasaran i { position: absolute; left: -40vw; top: 1rem; font-size: 5rem; color: var(--biru); opacity: 0; }
+.sasaran b { display: block; }
+.kena i { animation: lesat .5s ease-in forwards; }
+.kena b { animation: detak .8s .5s 2; }
+@keyframes lesat { to { left: -1rem; opacity: 1; } }
+@keyframes detak { 40% { transform: scale(1.2); } }
+.sasaran small { font-size: 1rem; color: var(--biru); }
+blockquote, details, .catat { background: #fff; border-left: 5px solid var(--pink); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+.kartu { display: grid; gap: .8rem; margin-top: 2rem; }
+.kartu a { background: var(--biru); color: #fff; padding: 1rem 1.2rem; border-radius: 12px; text-decoration: none; }
+.babak { margin-bottom: 3rem; }
+.layar { aspect-ratio: 16/9; background: var(--biru); color: var(--pink); display: grid; place-items: center; font-size: 4rem; border-radius: 8px; overflow: hidden; }
+.layar img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.catat p { white-space: pre-wrap; }
+form { display: grid; gap: .8rem; margin-top: 2rem; }
+input, textarea { font: inherit; color: var(--biru); background: #fff; border: 2px solid var(--pink); border-radius: 8px; padding: .8rem; }
+.amplop { text-align: center; padding-top: 6rem; }
+.galeri { max-width: 56rem; }
 .polaroid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.5rem; }
-.polaroid button, .polaroid figure { background: #fff; color: var(--marun); border-radius: 3px; padding: .5rem .5rem .8rem; font-size: .9rem; rotate: -2deg; }
+.polaroid button, .polaroid figure { background: #fff; color: var(--biru); border-radius: 3px; padding: .5rem .5rem .8rem; font-size: .9rem; rotate: -2deg; text-align: center; }
 .polaroid > :nth-child(even) { rotate: 2deg; }
 .polaroid img, .polaroid figure div { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; margin-bottom: .5rem; }
-.polaroid figure { text-align: center; }
 .polaroid figure div { display: grid; place-content: center; background: var(--muda); font-size: 3rem; }
-.besar { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 1rem; width: 100%; border-radius: 0; background: var(--navy); color: var(--muda); padding: 1rem; }
+.besar { position: fixed; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 1rem; width: 100%; border-radius: 0; background: var(--biru); padding: 1rem; }
 .besar img { max-width: 100%; max-height: 80svh; }
+@media (prefers-reduced-motion: reduce) { .kena i, .kena b { animation-duration: .01s; animation-delay: 0s; } }

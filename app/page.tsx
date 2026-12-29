@@ -1,16 +1,26 @@
-import fs from "node:fs";
-import path from "node:path";
-import Surat from "./Surat";
+import Link from "next/link";
+import { isi, pesanUntuk } from "../lib/isi";
+import Panah from "./Panah";
 
-// Membaca semua foto di public/foto saat build
-export default function Page() {
-  const dir = path.join(process.cwd(), "public", "foto");
-  const foto = (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
-    .filter((f) => /\.(jpe?g|png|webp|gif)$/i.test(f))
-    .sort((a, b) => a.localeCompare(b, "id", { numeric: true }))
-    .map((f) => ({
-      src: `/foto/${encodeURIComponent(f)}`,
-      judul: f.replace(/\.\w+$/, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ")
-    }));
-  return <Surat foto={foto} />;
+export const dynamic = "force-dynamic";
+
+export default function Beranda() {
+  const p = pesanUntuk();
+  return (
+    <>
+      <header className="hero">
+        <h1>Cerita kita,<br />untuk {isi.namaDia}</h1>
+        <Panah />
+      </header>
+      <section>
+        <h2>Pesan {p.tanggal}</h2>
+        <blockquote>{p.teks}</blockquote>
+        <div className="kartu">
+          <Link href="/dokumenter">Tonton perjalanan kita</Link>
+          <Link href="/catatan">Baca catatan harian</Link>
+          <Link href="/surat">Buka suratku</Link>
+        </div>
+      </section>
+    </>
+  );
 }

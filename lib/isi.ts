@@ -20,3 +20,23 @@ export const cerita = [
   { kapan: "Jadian", isi: "Tulis hari kalian resmi bersama." },
   { kapan: "Hari ini", isi: "Aku masih memilih kamu." }
 ];
+
+// Muncul bergiliran, satu per hari. Tambah sebanyak yang kamu mau.
+export const pesanHarian = [
+  "Jangan lupa makan. Aku mau kamu sehat.",
+  "Hari ini kamu tidak harus sempurna. Cukup jadi kamu.",
+  "Ada yang bangga sama kamu, dan itu aku.",
+  "Kalau capek, istirahat. Ceritakan nanti ke aku.",
+  "Senyummu masih jadi hal favoritku.",
+  "Terima kasih sudah ada.",
+  "Semoga harimu selembut caramu memperlakukanku."
+];
+
+export function pesanUntuk(mundur = 0) {
+  const t = new Date(Date.now() - mundur * 864e5);
+  const hari = Math.floor((t.getTime() + 7 * 36e5) / 864e5); // WIB
+  return {
+    tanggal: t.toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long" }),
+    teks: pesanHarian[hari % pesanHarian.length]
+  };
+}
